@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Makeup Web App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles_new.css') }}">
+    <style>
+        .palette-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .palette {
+            cursor: pointer;
+            padding: 5px;
+            border: 1px solid #ccc;
+            display: flex;
+            border-radius: 5px;
+        }
+        .palette span {
+            width: 25px;
+            height: 25px;
+            display: inline-block;
+            border-radius: 3px;
+            margin-right: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Face Makeup Web App</h1>
+
+    
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    {% if original_image and result_image %}
+        <h2>Cluster: {{ selected_cluster }}</h2>
+        <h2>Palette Number: {{ selected_palette }}</h2>
+
+        {% if palettes %}
+            <div class="palette-buttons">
+                {% for i in range(palettes[selected_cluster]|length) %}
+                    <a href="{{ url_for('makeover') }}?cluster_num={{ selected_cluster }}&palette_num={{ i }}&filename={{ filename }}" class="palette" >
+                        {% for color in palettes[selected_cluster][i] %}
+                            <span style="background-color: {{ color }};"></span>
+                        {% endfor %}
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No palettes to show.</p>
+        {% endif %}
+
+        <div class="images" style="display:flex; gap: 20px;">
+            <div>
+                <h3>Original</h3>
+                <img src="{{ url_for('uploaded_file', filename=original_image) }}" width="300">
+            </div>
+            <div>
+                <h3>Processed</h3>
+                <img src="{{ url_for('static', filename='results/' + result_image) }}" width="300" alt="Processed Image">
+            </div>
+        </div>
+    {% endif %}
+</body>
+</html>
